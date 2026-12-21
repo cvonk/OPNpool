@@ -43,6 +43,13 @@
 namespace esphome {
 namespace opnpool {
 
+// ClimateCall::get_custom_preset() returns a string-like object (with c_str()) in
+// some ESPHome versions and a const char * (nullptr when unset) in others, e.g.
+// 2025.11. Accept either.
+static char const * _preset_c_str(char const * const s) { return s ? s : ""; }
+template<typename T>
+static auto _preset_c_str(T const & s) -> decltype(s.c_str()) { return s.c_str(); }
+
 constexpr char TAG[] = "opnpool_climate";
 
 /**
@@ -233,7 +240,7 @@ OpnPoolClimate::control(const climate::ClimateCall &call)
 
         // handle heat source changes (based on custom preset)
 
-    char const * preset_str = call.get_custom_preset().c_str();
+    char const * preset_str = _preset_c_str(call.get_custom_preset());
     if (*preset_str != '\0') {
 
         ESP_LOGV(TAG, "HA requests %s to %s", enum_str(thermo_typ), preset_str);
