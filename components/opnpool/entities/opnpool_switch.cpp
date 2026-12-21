@@ -94,7 +94,7 @@ OpnPoolSwitch::write_state(bool value)
     uint8_t const circuit_idx = enum_index(circuit);
 
     network_msg_t msg;
-    msg.src = datalink_addr_t::remote();
+    msg.src = datalink_addr_t::wireless_remote();
     msg.dst = controller_addr;
     msg.typ = network_msg_typ_t::CTRL_CIRCUIT_SET;
     msg.u.a5 = {

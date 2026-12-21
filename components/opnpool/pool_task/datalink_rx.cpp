@@ -267,6 +267,7 @@ _read_head(rs485_handle_t const rs485, local_data_t * const local, datalink_pkt_
                 pkt->typ.raw  = hdr->typ;
                 pkt->src      = hdr->src;
                 pkt->dst      = hdr->dst;
+                pkt->ver      = hdr->ver;
                 pkt->data_len = hdr->len;
                 if (pkt->data_len > sizeof(network_data_a5_t)) {
                     return ESP_FAIL;
@@ -284,6 +285,7 @@ _read_head(rs485_handle_t const rs485, local_data_t * const local, datalink_pkt_
                 pkt->typ.raw  = hdr->typ;
                 pkt->src      = datalink_addr_t::unknown();
                 pkt->dst      = hdr->dst;
+                pkt->ver      = 0;
                 pkt->data_len = _network_ic_len(hdr->typ);
                 return ESP_OK;
             }
